@@ -22,3 +22,20 @@ model.compile(
 )
 
 model.summary()
+
+early_stop = EarlyStopping(
+    monitor = 'val_loss',
+    patience = 10,
+    restore_best_weights = True
+)
+
+study = model.fit(
+    data_prepare.data_train, target_train_cat,
+    epochs = 100,
+    batch_szie = 100,
+    validation_split = 0.1,
+    callbacks = [early_stop],
+    verbose = 1
+)
+
+loss, acc = model.evaluate(data_prepare.data_test, target_test_cat, verbose = 0)
