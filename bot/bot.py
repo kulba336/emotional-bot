@@ -25,3 +25,7 @@ def start(message):
 
 @bot.message_handler(content_types = ['text'])
 def get_text(message):
+    emotion = convert_message_text(message.text)
+    bot.send_message(message.chat.id, f'Эмоция: {emotion}')
+
+bot.infinity_polling()
